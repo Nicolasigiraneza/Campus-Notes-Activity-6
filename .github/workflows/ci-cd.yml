@@ -55,7 +55,7 @@ jobs:
           POSTGRES_DB: campus_notes_test
           POSTGRES_USER: test_user
           POSTGRES_PASSWORD: test_password
-        run: pytest -v
+        run: python -m pytest -v
 
   release:
     name: Build and Publish Release
