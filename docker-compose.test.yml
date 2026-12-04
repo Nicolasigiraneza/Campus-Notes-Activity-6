@@ -1,0 +1,16 @@
+services:
+  test-db:
+    image: postgres:17-alpine
+    container_name: campus-notes-test-db
+    environment:
+      POSTGRES_DB: campus_notes_test
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test_user -d campus_notes_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped

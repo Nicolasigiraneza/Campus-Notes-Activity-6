@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Notes | Student Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <h2>Campus<span>Notes</span></h2>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">WORKSPACE</p>
+            <a href="/" class="menu-item active">▦ Dashboard</a>
+            <a href="#notes-section" class="menu-item">▤ My Notes</a>
+            <a href="#create-section" class="menu-item">＋ Create Note</a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="profile-avatar">S</div>
+            <div>
+                <strong>Student Workspace</strong>
+                <small>My Campus Account</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">YOUR LEARNING SPACE</p>
+                <h1>My Dashboard</h1>
+            </div>
+            <a href="#create-section" class="top-button">＋ New Note</a>
+        </header>
+
+        <section class="hero">
+            <div>
+                <span class="hero-tag">STAY ORGANIZED</span>
+                <h2>Capture ideas.<br>Learn smarter.</h2>
+                <p>Keep all your academic notes in one organized place.</p>
+                <a href="#create-section" class="hero-button">Create your first note →</a>
+            </div>
+            <div class="hero-decoration">✎</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Notes</span>
+                <h2>{{ notes|length }}</h2>
+                <small>Notes in your workspace</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Workspace</span>
+                <h2>Personal</h2>
+                <small>Your academic collection</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Organization</span>
+                <h2>Active</h2>
+                <small>Keep learning organized</small>
+            </div>
+        </section>
+
+        <section class="create-section" id="create-section">
+            <div class="section-heading">
+                <div>
+                    <p class="welcome">QUICK ACTION</p>
+                    <h2>Create a New Note</h2>
+                </div>
+            </div>
+
+            <form action="/add" method="POST" class="note-form">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Note Title</label>
+                        <input type="text" name="title"
+                               placeholder="e.g. Introduction to Python" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" name="subject"
+                               placeholder="e.g. Programming" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Note Content</label>
+                    <textarea name="content" rows="5"
+                              placeholder="Write your academic notes here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="save-button">Save Note →</button>
+            </form>
+        </section>
+
+        <section class="notes-section" id="notes-section">
+            <div class="section-heading">
+                <div>
+                    <p class="welcome">YOUR COLLECTION</p>
+                    <h2>Recent Notes</h2>
+                </div>
+                <span class="note-count">{{ notes|length }} Notes</span>
+            </div>
+
+            <div class="notes-grid">
+
+                {% for note in notes %}
+                <article class="note-card">
+
+                    <span class="subject-tag">{{ note.subject }}</span>
+
+                    <h3>{{ note.title }}</h3>
+
+                    <p class="note-content">{{ note.content }}</p>
+
+                    <div class="note-footer">
+                        <small>{{ note.created_at }}</small>
+
+                        <form action="/delete/{{ note.id }}" method="POST"
+                              onsubmit="return confirm('Delete this note?')">
+                            <button type="submit" class="delete-button">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </article>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <h3>No notes yet</h3>
+                    <p>Your academic notes will appear here after you create them.</p>
+                </div>
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <footer>
+            Campus Notes © 2026 | Built for smarter learning.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

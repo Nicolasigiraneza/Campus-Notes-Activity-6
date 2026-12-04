@@ -1,0 +1,11 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+COPY requirements-security.txt .
+
+RUN pip install --no-cache-dir -r requirements-security.txt
+
+COPY . .
+
+CMD ["bandit", "-r", "app.py", "-f", "json", "-o", "bandit-report.json"]
