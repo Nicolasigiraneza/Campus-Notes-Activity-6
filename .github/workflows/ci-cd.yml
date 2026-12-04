@@ -55,6 +55,7 @@ jobs:
           POSTGRES_DB: campus_notes_test
           POSTGRES_USER: test_user
           POSTGRES_PASSWORD: test_password
+          PYTHONPATH: ${{ github.workspace }}
         run: python -m pytest -v
 
   release:
